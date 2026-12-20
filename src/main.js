@@ -48,14 +48,14 @@ function dashboardView() {
   return `<div class="page-wrap">
     <section class="channel-card"><div class="avatar avatar-large">${channel.avatar ? `<img src="${escapeHTML(channel.avatar)}" alt="Channel profile">` : escapeHTML(channel.initials || 'R')}</div><div class="channel-copy"><h1>${escapeHTML(channel.name)}</h1><div class="subscriber-count"><strong>${escapeHTML(channel.subscribers)}</strong><span>Total subscribers</span></div></div></section>
     <section class="section-block"><div class="section-heading"><h2>Channel analytics</h2><span class="date-range">Last 28 days</span></div><div class="analytics-grid">${data.analytics.map(item => `<article class="metric-card"><div class="metric-label">${escapeHTML(item.label)}</div><div class="metric-bottom"><strong>${escapeHTML(item.value)}</strong>${trendMarkup(item.trend, item.label)}</div></article>`).join('')}</div></section>
-    <section class="section-block"><div class="section-heading"><h2>Latest published content</h2></div><div class="video-list">${data.videos.slice(0, 3).map(video => videoCard(video)).join('')}</div></section>
+    <section class="section-block"><div class="section-heading"><h2>Latest published content</h2></div><div class="video-list">${data.videos.slice(0, 3).map(video => videoCard(video, false)).join('')}</div></section>
     <section class="section-block comments-section"><div class="section-heading"><h2>Comments</h2></div><div class="comment-list">${data.comments.slice(0, 2).map(commentCard).join('') || '<div class="empty-state">No comments yet. Add one in the editor.</div>'}</div></section>
   </div>`;
 }
 
-function videoCard(video) {
+function videoCard(video, showStatus = true) {
   const image = video.thumbnail || '';
-  return `<article class="video-card"><div class="video-main"><img class="thumbnail" src="${escapeHTML(image)}" alt="Thumbnail for ${escapeHTML(video.title)}" onerror="this.style.visibility='hidden'"><div class="video-info"><span class="status"><i></i>${escapeHTML(video.status || 'Published')}</span><h3>${escapeHTML(video.title)}</h3><p>${escapeHTML(video.period || '')}</p></div><button class="more-button" aria-label="More video details">···</button></div><div class="video-stats"><span>${icons.views}${escapeHTML(video.views)}</span><span>${icons.heart}${escapeHTML(video.likes)}</span><span>${icons.comment}${escapeHTML(video.comments)}</span><button class="chevron" aria-label="Expand video details">⌄</button></div><div class="video-extra"><span>Visibility <b>Public</b></span><span>Restrictions <b>None</b></span><span>Thumbnail <b>16:9</b></span></div></article>`;
+  return `<article class="video-card"><div class="video-main"><img class="thumbnail" src="${escapeHTML(image)}" alt="Thumbnail for ${escapeHTML(video.title)}" onerror="this.style.visibility='hidden'"><div class="video-info">${showStatus ? `<span class="status"><i></i>${escapeHTML(video.status || 'Published')}</span>` : ''}<h3>${escapeHTML(video.title)}</h3><p>${escapeHTML(video.period || '')}</p></div><button class="more-button" aria-label="More video details">···</button></div><div class="video-stats"><span>${icons.views}${escapeHTML(video.views)}</span><span>${icons.heart}${escapeHTML(video.likes)}</span><span>${icons.comment}${escapeHTML(video.comments)}</span><button class="chevron" aria-label="Expand video details">⌄</button></div><div class="video-extra"><span>Visibility <b>Public</b></span><span>Restrictions <b>None</b></span><span>Thumbnail <b>16:9</b></span></div></article>`;
 }
 
 function commentCard(comment) {
