@@ -18,7 +18,7 @@ Open the editor with the avatar button or `Ctrl+Shift+E` (`Cmd+Shift+E` on macOS
 
 ## GitHub Pages
 
-The included GitHub Actions workflow publishes the static app from the `main` branch. In the repository settings, open **Pages** and set **Build and deployment → Source** to **GitHub Actions**. After the workflow finishes, GitHub lists the public site URL in the Pages settings and deployment environment.
+The included GitHub Actions workflow publishes the static app when `main` is updated. In the repository settings, open **Pages** and set **Build and deployment → Source** to **GitHub Actions**. After the workflow finishes, GitHub lists the public site URL in the Pages settings and deployment environment.
 
 The repository and deployed website are public. Each visitor's dashboard edits stay in that visitor's browser.
 
