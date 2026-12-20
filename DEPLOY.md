@@ -4,7 +4,7 @@ This is a static PWA and does not need a build command.
 
 ## GitHub Pages
 
-The included GitHub Actions workflow deploys the root app files from the `main` branch. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** in the public GitHub repository.
+The included GitHub Actions workflow deploys the root app files when `main` is updated. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** in the public GitHub repository.
 
 ## Cloudflare Pages Direct Upload
 
