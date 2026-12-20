@@ -1,0 +1,8 @@
+.DS_Store
+dist/
+studio-simulator-deploy.zip
+*.bundle
+mock-ss/*.jpeg
+!mock-ss/channel-avatar.jpeg
+!mock-ss/thumnail-mock.jpeg
+mock-ss/*.png
