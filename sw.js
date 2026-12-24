@@ -1,5 +1,5 @@
-const CACHE = 'studio-simulator-v5';
-const SHELL = ['./', './index.html', './styles.css', './src/main.js', './src/data.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './mock-ss/thumnail-mock.jpeg', './mock-ss/channel-avatar.jpeg'];
+const CACHE = 'studio-simulator-v6';
+const SHELL = ['./', './index.html', './styles.css', './src/main.js', './src/data.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './assets/fonts/roboto-latin-variable.woff2', './mock-ss/thumnail-mock.jpeg', './mock-ss/channel-avatar.jpeg'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener('fetch', event => {
